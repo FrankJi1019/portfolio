@@ -10,8 +10,8 @@ export function Experience({ experience }: ExperienceProps) {
       <h2 className="text-2xl font-bold">Experience</h2>
       <div className="mt-8 space-y-10">
         {experience.map((role) => (
-          <article key={`${role.company}-${role.period}`} className="relative pl-6 border-l-2 border-[var(--border)]">
-            <div className="absolute -left-[7px] top-1.5 h-3 w-3 rounded-full border-2 border-accent bg-[var(--background)]" />
+          <article key={`${role.company}-${role.period}`} className="group relative pl-6 border-l-2 border-[var(--border)] transition-colors duration-300 hover:border-accent">
+            <div className="absolute -left-[7px] top-1.5 h-3 w-3 rounded-full border-2 border-accent bg-[var(--background)] transition-all duration-300 group-hover:bg-accent group-hover:shadow-[0_0_10px_var(--color-accent)]" />
             <p className="font-mono text-xs text-accent">
               <time>{role.period}</time>
             </p>

@@ -1,7 +1,7 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
 import type { Project } from "@/data/portfolio";
-import { TiltCard } from "./tilt-card";
+import { Card } from "./card";
 
 interface ProjectsProps {
   projects: Project[];
@@ -13,10 +13,8 @@ export function Projects({ projects }: ProjectsProps) {
       <h2 className="text-2xl font-bold">Projects</h2>
       <div className="mt-8 space-y-4">
         {projects.map((project) => (
-          <TiltCard key={project.title}>
-            <article
-              className="card-glow rounded-lg border border-[var(--border)] bg-[var(--card)] p-6 hover:border-accent"
-            >
+          <Card key={project.title} className="p-6">
+            <article>
               <div className="flex items-start justify-between gap-4">
                 <h3 className="text-lg font-semibold">{project.title}</h3>
                 {project.link && (
@@ -45,7 +43,7 @@ export function Projects({ projects }: ProjectsProps) {
                 ))}
               </ul>
             </article>
-          </TiltCard>
+          </Card>
         ))}
       </div>
     </section>

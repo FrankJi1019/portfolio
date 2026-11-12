@@ -24,13 +24,13 @@ export function Contact({ contact }: ContactProps) {
       </p>
       <ul className="mt-8 space-y-3">
         {contact.map((link) => (
-          <li key={link.label} className="flex items-center gap-3">
-            <FontAwesomeIcon icon={ICONS[link.label]} className="h-4 w-4 text-[var(--muted)]" />
+          <li key={link.label} className="group flex items-center gap-3">
+            <FontAwesomeIcon icon={ICONS[link.label]} className="h-4 w-4 text-[var(--muted)] transition-colors group-has-[a:hover]:text-accent" />
             <a
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm transition-colors hover:text-accent"
+              className="relative text-sm transition-colors hover:text-accent after:absolute after:bottom-[-2px] after:left-0 after:h-px after:w-0 after:bg-accent after:transition-all after:duration-300 hover:after:w-full"
             >
               {link.display}
             </a>

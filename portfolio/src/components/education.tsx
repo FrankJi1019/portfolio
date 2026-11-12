@@ -12,8 +12,8 @@ export function Education({ education }: EducationProps) {
       <h2 className="text-2xl font-bold">Education</h2>
       <div className="mt-8 space-y-10">
         {education.map((edu) => (
-          <article key={edu.institution} className="relative pl-6 border-l-2 border-[var(--border)]">
-            <div className="absolute -left-[7px] top-1.5 h-3 w-3 rounded-full border-2 border-accent bg-[var(--background)]" />
+          <article key={edu.institution} className="group relative pl-6 border-l-2 border-[var(--border)] transition-colors duration-300 hover:border-accent">
+            <div className="absolute -left-[7px] top-1.5 h-3 w-3 rounded-full border-2 border-accent bg-[var(--background)] transition-all duration-300 group-hover:bg-accent group-hover:shadow-[0_0_10px_var(--color-accent)]" />
             <div className="flex items-center gap-2">
               <FontAwesomeIcon icon={faGraduationCap} className="h-4 w-4 text-accent" aria-hidden="true" />
               <h3 className="font-semibold">{edu.institution}</h3>

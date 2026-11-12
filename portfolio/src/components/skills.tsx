@@ -1,5 +1,5 @@
 import type { SkillCategory } from "@/data/portfolio";
-import { TiltCard } from "./tilt-card";
+import { Card } from "./card";
 
 interface SkillsProps {
   skills: SkillCategory[];
@@ -11,7 +11,7 @@ export function Skills({ skills }: SkillsProps) {
       <h2 className="text-2xl font-bold">Skills</h2>
       <div className="mt-8 grid gap-8 sm:grid-cols-2">
         {skills.map((category) => (
-          <TiltCard key={category.label} className="rounded-lg border border-[var(--border)] bg-[var(--card)] p-5">
+          <Card key={category.label} className="p-5">
             <h3 className="text-sm font-semibold uppercase tracking-wider text-[var(--muted)]">
               {category.label}
             </h3>
@@ -25,7 +25,7 @@ export function Skills({ skills }: SkillsProps) {
                 </span>
               ))}
             </div>
-          </TiltCard>
+          </Card>
         ))}
       </div>
     </section>

@@ -1,7 +1,7 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCertificate, faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
 import type { Certification } from "@/data/portfolio";
-import { TiltCard } from "./tilt-card";
+import { Card } from "./card";
 
 interface CertificationsProps {
   certifications: Certification[];
@@ -13,12 +13,12 @@ export function Certifications({ certifications }: CertificationsProps) {
       <h2 className="text-2xl font-bold">Certifications</h2>
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
         {certifications.map((cert) => (
-          <TiltCard key={cert.name}>
+          <Card key={cert.name} className="h-full">
             <a
               href={cert.credlyUrl ?? "#"}
               target="_blank"
               rel="noopener noreferrer"
-              className="card-glow flex h-full flex-col rounded-lg border border-[var(--border)] bg-[var(--card)] p-6 transition-colors hover:border-accent"
+              className="flex h-full flex-col rounded-[inherit] p-6"
             >
               <div className="flex items-center gap-3">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-accent/10">
@@ -34,7 +34,7 @@ export function Certifications({ certifications }: CertificationsProps) {
                 <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="h-3 w-3 text-accent" aria-hidden="true" />
               </div>
             </a>
-          </TiltCard>
+          </Card>
         ))}
       </div>
     </section>

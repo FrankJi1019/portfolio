@@ -134,6 +134,66 @@ section + section {
   pointer-events: none;
 }
 
+/* Hero "Ctrl K" key caps press in when the hint is hovered */
+.kbd-key {
+  box-shadow: 0 2px 0 var(--border);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.group:hover .kbd-key {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--border);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Expanding ring around the hero status dot */
+.status-ping {
+  animation: status-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes status-ping {
+  0% { transform: scale(1); opacity: 0.6; }
+  75%, 100% { transform: scale(3); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-ping {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* Header logo draws itself once on load */
+.logo-draw-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: logo-draw 0.9s ease-out forwards;
+}
+.logo-draw-stroke-late {
+  animation-delay: 0.5s;
+}
+.logo-draw-dot {
+  opacity: 0;
+  animation: logo-dot-in 0.3s ease-out 1.2s forwards;
+}
+
+@keyframes logo-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes logo-dot-in {
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-draw-stroke,
+  .logo-draw-dot {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
 /* Hide scrollbar */
 .scrollbar-hide {
   -ms-overflow-style: none;
