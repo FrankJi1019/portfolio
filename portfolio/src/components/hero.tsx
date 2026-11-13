@@ -1,17 +1,13 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircle } from "@fortawesome/free-solid-svg-icons";
 import type { HeroData } from "@/data/portfolio";
-import TextType from "./react-bits/text-type";
-import ShinyText from "./react-bits/shiny-text";
+import { HeroSubtitle } from "./hero-subtitle";
 
 interface HeroProps {
   hero: HeroData;
   resumeUrl: string;
   isContactVisible: boolean;
 }
-
-// ShinyText parses colours on a canvas, which can't resolve CSS variables. Mirrors --color-accent.
-const STATUS_TEXT_COLOR = "#22d3ee";
 
 export function Hero({ hero, resumeUrl, isContactVisible }: HeroProps) {
   return (
@@ -21,14 +17,7 @@ export function Hero({ hero, resumeUrl, isContactVisible }: HeroProps) {
           <span aria-hidden="true" className="status-ping absolute h-1.5 w-1.5 rounded-full bg-emerald-400" />
           <FontAwesomeIcon icon={faCircle} className="relative text-[6px] text-emerald-400 animate-[pulse-dot_2s_ease-in-out_infinite]" />
         </span>
-        <ShinyText
-          text={`status: ${hero.statusText}`}
-          color={STATUS_TEXT_COLOR}
-          shineColor="#ffffff"
-          speed={2.5}
-          delay={3}
-          className="text-xs"
-        />
+        <span className="text-xs text-accent">status: {hero.statusText}</span>
       </div>
 
       <h1 className="text-5xl font-bold tracking-tight sm:text-7xl">
@@ -36,17 +25,7 @@ export function Hero({ hero, resumeUrl, isContactVisible }: HeroProps) {
           {hero.heading}
         </span>
       </h1>
-      <TextType
-        as="h2"
-        text={hero.subtitle}
-        prefix="> "
-        loop={false}
-        typingSpeed={55}
-        initialDelay={500}
-        cursorStyle="block"
-        cursorClassName="text-accent"
-        className="mt-4 font-mono text-lg text-[var(--muted)] sm:text-xl"
-      />
+      <HeroSubtitle text={hero.subtitle} />
       <p className="mt-6 max-w-lg text-[var(--muted)] leading-relaxed">
         {hero.tagline}
       </p>
