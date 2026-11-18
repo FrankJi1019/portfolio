@@ -1,5 +1,6 @@
 import type { APIGatewayProxyEventV2 } from "aws-lambda";
 import { S3Client, GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3"
+import { sanitizeSectionContent } from "./rich-text.js"
 
 const S3_BUCKET_NAME = 'portfolio-218448085940-ap-southeast-2-an'
 
@@ -16,7 +17,7 @@ const getSectionContent = async (sectionName: string) => {
     return JSON.parse(body)
 }
 
-const updateSectionContent = async (sectionName: string, newContent: Object) => {
+const updateSectionContent = async (sectionName: string, newContent: unknown) => {
     await s3.send(
         new PutObjectCommand({
             Bucket:S3_BUCKET_NAME,
@@ -53,7 +54,7 @@ const handler = async (event: APIGatewayProxyEventV2) => {
     } else if (method === 'PUT' || method === 'PATCH') {
         const body = JSON.parse(event.body || "{}")
         try {
-            await updateSectionContent(section, body)
+            await updateSectionContent(section, sanitizeSectionContent(section, body))
             return {
                 statusCode: '201'
             }

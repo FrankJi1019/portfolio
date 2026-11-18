@@ -1,21 +1,25 @@
 import { cache } from "react";
+import { toSafeRichText } from "@/lib/rich-text";
 
 export interface Role {
   title: string;
   company: string;
   period: string;
-  points: string[];
+  // Sanitised HTML.
+  description: string;
 }
 
 export interface EducationEntry {
   institution: string;
   degree: string;
   period: string;
-  achievements: string[];
+  // Sanitised HTML.
+  description: string;
 }
 
 export interface Project {
   title: string;
+  // Sanitised HTML.
   description: string;
   tech: string[];
   link?: string;
@@ -82,6 +86,7 @@ export type SectionVisibility = Record<SectionId, boolean>;
 export interface PortfolioData {
   meta: MetaData;
   hero: HeroData;
+  // Sanitised HTML.
   about: string;
   experience: Role[];
   education: EducationEntry[];
@@ -170,13 +175,13 @@ export const fetchPortfolioData = cache(async (): Promise<PortfolioData> => {
       tagline: json.hero.heroTagline,
       techBadges: json.hero.heroTechBadges,
     },
-    about: json.about.about,
+    about: toSafeRichText(json.about.about, "blankLines"),
     experience: json.experience.experience.map(
       (exp: { title: string; company: string; startDate: string; endDate: string; isCurrentRole?: boolean; description: string }) => ({
         title: exp.title,
         company: exp.company,
         period: formatPeriod(exp.startDate, exp.endDate, exp.isCurrentRole),
-        points: exp.description.split("\n"),
+        description: toSafeRichText(exp.description, "lines"),
       })
     ),
     education: json.education.education.map(
@@ -184,7 +189,7 @@ export const fetchPortfolioData = cache(async (): Promise<PortfolioData> => {
         institution: edu.institution,
         degree: edu.degree,
         period: formatPeriod(edu.startDate, edu.endDate),
-        achievements: edu.description.split("\n"),
+        description: toSafeRichText(edu.description, "lines"),
       })
     ),
     projects: json.projects.projects
@@ -192,7 +197,7 @@ export const fetchPortfolioData = cache(async (): Promise<PortfolioData> => {
       .filter((proj: { isHidden?: boolean }) => !proj.isHidden)
       .map((proj: { title: string; description: string; tech: string[]; link?: string }) => ({
         title: proj.title,
-        description: proj.description,
+        description: toSafeRichText(proj.description, "single"),
         tech: proj.tech,
         link: proj.link,
       })

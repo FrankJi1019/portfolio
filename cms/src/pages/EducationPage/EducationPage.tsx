@@ -2,6 +2,7 @@ import type { FC } from "react"
 import { useForm, useFieldArray, Controller } from "react-hook-form"
 import type { EducationResponse, EducationEntry } from "../../types/portfolio"
 import { PageHeader, Field, DateField } from "../../components/FormControls"
+import { RichTextField } from "../../components/RichTextField"
 import CollapsibleEntryCard from "../../components/CollapsibleEntryCard"
 import { formatDateRange, joinSubheading } from "../../utils/subheading"
 import { SortableList, SortableItem } from "../../components/SortableList"
@@ -97,7 +98,7 @@ const EducationPage: FC<EducationPageProps> = ({ content, onSave, userRole }) =>
                     name={`education.${i}.description`}
                     control={control}
                     render={({ field }) => (
-                      <Field label="Description" value={field.value} onChange={field.onChange} multiline tall className="mt-4" disabled={isReadOnly} />
+                      <RichTextField label="Description" value={field.value} onChange={field.onChange} legacyTextStyle="lines" tall className="mt-4" disabled={isReadOnly} />
                     )}
                   />
                 </CollapsibleEntryCard>

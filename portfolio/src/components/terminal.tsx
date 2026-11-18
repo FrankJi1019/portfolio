@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { usePortfolioData } from "./portfolio-data-provider";
 import type { PortfolioData, SectionId } from "@/data/portfolio";
+import { richTextToLines } from "@/lib/rich-text-plain";
 
 interface OutputLine {
   id: number;
@@ -16,27 +17,31 @@ const ASCII_BANNER = `  _____ ____    _    _   _ _  __    _ ___
  |  _| |  _ </ ___ \\| |\\  | . \\| |_| || |
  |_|   |_| \\_\\_/  \\_\\_| \\_|_|\\_\\\\___/|___|`;
 
+function indentRichText(html: string): string {
+  return richTextToLines(html).map((line) => `  ${line}`).join("\n");
+}
+
 function formatAbout(data: PortfolioData): string {
-  return `━━━ ABOUT ME ━━━\n\n${data.about.replace(/\n\n/g, " ")}`;
+  return `━━━ ABOUT ME ━━━\n\n${richTextToLines(data.about).join("\n")}`;
 }
 
 function formatExperience(data: PortfolioData): string {
   const entries = data.experience.map((role) =>
-    `▸ ${role.title} @ ${role.company}\n  ${role.period}\n${role.points.map((p) => `  • ${p}`).join("\n")}\n`
+    `▸ ${role.title} @ ${role.company}\n  ${role.period}\n${indentRichText(role.description)}\n`
   ).join("\n");
   return `━━━ WORK EXPERIENCE ━━━\n\n${entries}`;
 }
 
 function formatEducation(data: PortfolioData): string {
   const entries = data.education.map((edu) =>
-    `▸ ${edu.institution}\n  ${edu.degree}\n  ${edu.period}\n${edu.achievements.map((a) => `  • ${a}`).join("\n")}\n`
+    `▸ ${edu.institution}\n  ${edu.degree}\n  ${edu.period}\n${indentRichText(edu.description)}\n`
   ).join("\n");
   return `━━━ EDUCATION ━━━\n\n${entries}`;
 }
 
 function formatProjects(data: PortfolioData): string {
   const entries = data.projects.map((p) =>
-    `▸ ${p.title}\n  ${p.description}\n  Tech: ${p.tech.join(" · ")}${p.link ? `\n  Link: ${p.link}` : ""}\n`
+    `▸ ${p.title}\n${indentRichText(p.description)}\n  Tech: ${p.tech.join(" · ")}${p.link ? `\n  Link: ${p.link}` : ""}\n`
   ).join("\n");
   return `━━━ PROJECTS ━━━\n\n${entries}`;
 }

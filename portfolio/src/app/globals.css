@@ -163,37 +163,6 @@ section + section {
   }
 }
 
-/* Header logo draws itself once on load */
-.logo-draw-stroke {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: logo-draw 0.9s ease-out forwards;
-}
-.logo-draw-stroke-late {
-  animation-delay: 0.5s;
-}
-.logo-draw-dot {
-  opacity: 0;
-  animation: logo-dot-in 0.3s ease-out 1.2s forwards;
-}
-
-@keyframes logo-draw {
-  to { stroke-dashoffset: 0; }
-}
-
-@keyframes logo-dot-in {
-  to { opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .logo-draw-stroke,
-  .logo-draw-dot {
-    animation: none;
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-}
-
 /* Hide scrollbar */
 .scrollbar-hide {
   -ms-overflow-style: none;

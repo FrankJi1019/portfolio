@@ -2,6 +2,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
 import type { Project } from "@/data/portfolio";
 import { Card } from "./card";
+import { RichText } from "./rich-text";
 
 interface ProjectsProps {
   projects: Project[];
@@ -29,9 +30,7 @@ export function Projects({ projects }: ProjectsProps) {
                   </a>
                 )}
               </div>
-              <p className="mt-3 text-sm text-[var(--muted)] leading-relaxed max-w-2xl">
-                {project.description}
-              </p>
+              <RichText html={project.description} className="mt-3 text-sm text-[var(--muted)] leading-relaxed max-w-2xl" />
               <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies used">
                 {project.tech.map((t) => (
                   <li

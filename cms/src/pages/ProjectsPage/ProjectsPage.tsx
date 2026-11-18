@@ -2,6 +2,7 @@ import type { FC } from "react"
 import { useForm, useFieldArray, Controller } from "react-hook-form"
 import type { ProjectsResponse, Project } from "../../types/portfolio"
 import { PageHeader, Field, TagList } from "../../components/FormControls"
+import { RichTextField } from "../../components/RichTextField"
 import CollapsibleEntryCard from "../../components/CollapsibleEntryCard"
 import { joinSubheading } from "../../utils/subheading"
 import { SortableList, SortableItem } from "../../components/SortableList"
@@ -105,7 +106,7 @@ const ProjectsPage: FC<ProjectsPageProps> = ({ content, onSave, userRole }) => {
                     name={`projects.${i}.description`}
                     control={control}
                     render={({ field }) => (
-                      <Field label="Description" value={field.value} onChange={field.onChange} multiline className="mt-4" disabled={isReadOnly} />
+                      <RichTextField label="Description" value={field.value} onChange={field.onChange} legacyTextStyle="single" className="mt-4" disabled={isReadOnly} />
                     )}
                   />
                   <Controller

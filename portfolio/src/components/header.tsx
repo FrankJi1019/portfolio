@@ -8,25 +8,19 @@ import { usePortfolioData } from "./portfolio-data-provider";
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
-  const [logoReplayCount, setLogoReplayCount] = useState(0);
   const { isTerminalMode, toggleTerminalMode } = useTerminalMode();
   const { navLinks } = usePortfolioData();
-
-  function handleLogoClick() {
-    setLogoReplayCount((count) => count + 1);
-  }
 
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--background)]/80 backdrop-blur-sm">
       <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-        <a href="#" aria-label="Home" onClick={handleLogoClick}>
-          {/* A new key remounts the SVG, which restarts its CSS draw animation. */}
-          <svg key={logoReplayCount} width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M16 2L28.5 9V23L16 30L3.5 23V9L16 2Z" stroke="currentColor" strokeWidth="1.5" pathLength={1} className="logo-draw-stroke text-accent" />
-            <path d="M11 10H21M11 10V22M11 16H18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" pathLength={1} className="logo-draw-stroke logo-draw-stroke-late text-accent" />
-            <circle cx="21" cy="10" r="1.5" fill="currentColor" className="logo-draw-dot text-accent" />
-            <circle cx="18" cy="16" r="1.5" fill="currentColor" className="logo-draw-dot text-accent" />
-            <circle cx="11" cy="22" r="1.5" fill="currentColor" className="logo-draw-dot text-accent" />
+        <a href="#" aria-label="Home">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 2L28.5 9V23L16 30L3.5 23V9L16 2Z" stroke="currentColor" strokeWidth="1.5" className="text-accent" />
+            <path d="M11 10H21M11 10V22M11 16H18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="text-accent" />
+            <circle cx="21" cy="10" r="1.5" fill="currentColor" className="text-accent" />
+            <circle cx="18" cy="16" r="1.5" fill="currentColor" className="text-accent" />
+            <circle cx="11" cy="22" r="1.5" fill="currentColor" className="text-accent" />
           </svg>
         </a>
 
