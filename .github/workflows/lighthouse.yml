@@ -18,7 +18,8 @@ jobs:
                 node-version: 22
             - run: npm ci
             - run: npm run build
-            - run: npx @lhci/cli collect
+            - run: npx @lhci/cli collect --url=http://localhost:3000/?form=mobile
+            - run: npx @lhci/cli collect --additive --settings.preset=desktop --url=http://localhost:3000/?form=desktop
             - run: npx @lhci/cli upload --target=filesystem --outputDir=./lighthouse-reports
             - uses: aws-actions/configure-aws-credentials@v6.3.1
               with:
