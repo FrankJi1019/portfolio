@@ -1,0 +1,29 @@
+name: Lighthouse
+on:
+    push:
+        branches: [master]
+jobs:
+    lighthouse:
+        runs-on: ubuntu-latest
+        permissions:
+            id-token: write
+            contents: read
+        defaults:
+            run:
+                working-directory: portfolio
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                node-version: 22
+            - run: npm ci
+            - run: npm run build
+            - run: npx @lhci/cli collect
+            - run: npx @lhci/cli upload --target=filesystem --outputDir=./lighthouse-reports
+            - uses: aws-actions/configure-aws-credentials@v6.3.1
+              with:
+                role-to-assume: arn:aws:iam::218448085940:role/portfolio-lighthouse-upload
+                aws-region: ap-southeast-2
+            - run: aws s3 cp ./lighthouse-reports "s3://portfolio-lighthouse-218448085940-ap-southeast-2-an/$(date -u +%Y-%m-%d_%H%M)-${GITHUB_SHA::7}/" --recursive
+            - run: npx @lhci/cli assert
+                
