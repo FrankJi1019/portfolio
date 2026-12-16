@@ -21,6 +21,7 @@ jobs:
             - run: npx @lhci/cli collect --url=http://localhost:3000/?form=mobile
             - run: npx @lhci/cli collect --additive --settings.preset=desktop --url=http://localhost:3000/?form=desktop
             - run: npx @lhci/cli upload --target=filesystem --outputDir=./lighthouse-reports
+            - run: node scripts/summarize-lighthouse.mjs ./lighthouse-reports
             - uses: aws-actions/configure-aws-credentials@v6.3.1
               with:
                 role-to-assume: arn:aws:iam::218448085940:role/portfolio-lighthouse-upload
